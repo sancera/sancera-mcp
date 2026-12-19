@@ -1,5 +1,7 @@
 # Sancera: MCP server for official Swedish, Nordic and European statistics
 
+[![Sancera MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/ai.sancera/sancera/badges/score.svg)](https://glama.ai/mcp/connectors/ai.sancera/sancera)
+
 Ask Claude, ChatGPT or Cursor for official statistics from Sweden, the Nordics and the EU. Sancera connects your assistant to 100+ official sources such as Statistics Sweden (SCB), Sveriges Riksbank, Eurostat and the European Central Bank. It fetches the figures from the original source when you ask, and can calculate with them: a change over time, a ranking, a comparison between countries. Data answers come with a link to the source, and figures can be exported to Excel or CSV.
 
 [Get started](https://sancera.ai/en/docs) · [All sources](https://sancera.ai/en/sources) · [See examples](https://sancera.ai/en/examples)
