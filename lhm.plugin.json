@@ -1,0 +1,1929 @@
+{
+  "identifier": "sancera",
+  "name": "Sancera",
+  "version": "1.0.0",
+  "author": "Tiondel AB",
+  "authorUrl": "https://sancera.ai",
+  "description": "Official statistics from Statistics Sweden (SCB), Riksbanken, Eurostat, the ECB and 100+ official sources for Sweden, the Nordics and the EU. Data answers carry a source link. Secure OAuth authentication. Read-only access to official data sources, with Excel and CSV exports.",
+  "homepage": "https://sancera.ai/en",
+  "cloudEndpoint": "https://mcp.sancera.ai/public/mcp",
+  "icon": "https://mcp.sancera.ai/icon.png",
+  "tags": [
+    "statistics",
+    "open-data",
+    "nordic",
+    "sweden",
+    "eu",
+    "scb",
+    "eurostat",
+    "ecb",
+    "riksbank",
+    "macro",
+    "companies",
+    "finance",
+    "legal",
+    "procurement",
+    "excel"
+  ],
+  "localizations": [
+    {
+      "locale": "sv-SE",
+      "name": "Sancera",
+      "description": "Officiell statistik från SCB, Riksbanken, Eurostat, ECB och över 100 andra källor för Sverige, Norden och EU. Datasvar har länk till källan. Säker inloggning med OAuth och skrivskyddad åtkomst till officiella datakällor, med export till Excel och CSV.",
+      "summary": "Sancera ger din AI-assistent direkt, skrivskyddad åtkomst till officiell nordisk och europeisk öppen data, med länk till originalkällan i varje svar.\n\nFråga som vanligt så hämtar Sancera siffran från den myndighet som publicerar den: befolkning, BNP, inflation, arbetslöshet, löner och bostäder från SCB och Eurostat; styrräntor, obligationsräntor och valutakurser från Riksbanken, Norges Bank, Danmarks Nationalbank och ECB; prognoser från IMF:s World Economic Outlook; bolagsuppgifter, SNI-koder och ägande från Bolagsverket, Brønnøysund, CVR, PRH och GLEIF; insynshandel och blankningar från Finansinspektionen; kommunala nyckeltal från Kolada; elpriser för nästa dag från de nordiska systemoperatörerna (Nord Pool-områdena SE1–SE4, NO1–NO5, DK1–DK2, FI); utrikeshandel från Eurostat Comext; lagstiftning och rättspraxis från Riksdagen och Sveriges Domstolar; offentliga upphandlingar från TED; namnsökning i OFAC:s, FN:s och EU:s sanktionslistor.\n\nNio dataområden: makro- och arbetsmarknadsstatistik, räntor och valuta, bolagsregister, handel, elpriser, kommundata, juridik och parlament, upphandling och regelefterlevnad, samt export till Excel/CSV. Varje svar anger period, enhet, licens och källhänvisning, och ger en nedladdning av den visade datan i Excel eller CSV med ett klick. När en fråga inte passar ett färdigt verktyg når utforskarna hela katalogerna hos SCB och Eurostat.\n\nByggt för analytiker, konsulter, journalister, forskare och tjänstepersoner i offentlig sektor som behöver en siffra att hänvisa till. Sancera är skrivskyddat och ändrar aldrig något i någon källa. Datan följer varje källas egen publiceringskalender. Sancera tillhandahålls av Tiondel AB och är inte knutet till SCB, Riksbanken eller någon annan angiven källa.",
+      "tags": [
+        "statistik",
+        "öppna data",
+        "norden",
+        "sverige",
+        "eu",
+        "scb",
+        "eurostat",
+        "riksbanken",
+        "makro",
+        "bolag",
+        "juridik",
+        "upphandling",
+        "excel"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "compare_policy_rates",
+      "description": "Policy rates / styrränta / \"vilken ränta har ECB nu?\" / \"Riksbanken mot ECB\": the current policy rate of the ECB (deposit facility rate), Riksbanken, Norges Bank or Danmarks Nationalbank — one bank or several side by side, latest decision, recent history and the spread in percentage points, from each central bank's own data.\n\nUse for \"Riksbanken mot ECB\", \"styrräntan i Sverige jämfört med\neuroområdet / Norge / Danmark\", \"how do Nordic policy rates compare\",\n\"ränteskillnaden mot euroområdet\". `banks`: comma-separated codes among\n'SE' (Riksbanken policy rate / styrränta), 'EA' (ECB deposit facility\nrate), 'NO' (Norges Bank styringsrenten), 'DK' (Nationalbank folioindskudsrenten);\ndefault 'SE,EA'. `since` ('2024', '2024-06' or '2024-06-01') returns each\nbank's every rate change from that date (\"sedan 2024\"); empty = the last\ndozen observations. Returns `by_bank` {latest, history} per bank and\n`spread_pp` (first bank minus each other). Sources of record: each central\nbank's own data service.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "banks": {
+            "default": "SE,EA",
+            "title": "Banks",
+            "type": "string",
+            "description": "Comma-separated central banks: 'SE' (Riksbanken policy rate), 'EA' (ECB deposit facility rate), 'NO' (Norges Bank), 'DK' (Danmarks Nationalbank). Default 'SE,EA'. Aliases 'ECB', 'EUR', 'EA21' → EA.",
+            "examples": [
+              "SE,EA",
+              "SE,NO,DK,EA"
+            ]
+          },
+          "since": {
+            "default": "",
+            "title": "Since",
+            "type": "string",
+            "description": "Optional start of the span, 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD' ('2024' for 'sedan 2024'): every rate change per bank from then on. Empty = the latest dozen observations."
+          }
+        },
+        "title": "compare_policy_ratesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "export_to_excel",
+      "description": "Excel / CSV export / \"exportera till Excel\" / \"ladda ner tabellen\" / download as file — turn the table you just SHOWED the user into one-click .xlsx and .csv links.\n\nCall this when the user asks for the data as a file — \"exportera till Excel\",\n\"spara som Excel/CSV\", \"ladda ner tabellen\", \"kan jag få det i en fil?\",\n\"download this table\" — and whenever the table you present differs from the\nraw tool response (a computed change/% column, several responses merged,\ntranslated or renamed headers, trimmed rows): pass EXACTLY what is on screen,\nso the file matches the answer. `columns` are the header cells; `rows` is one\nlist per table row in the same order (numbers as numbers, not formatted\nstrings, so Excel can calculate on them). Pass the underlying `source` and\n`source_url` from the data response(s) — they are written to a \"Källa\" sheet\nso the file stays attributable. A table that merges SEVERAL responses passes\n`sources`: one {\"source\": name, \"source_url\": link} per response, in any\norder, so every name is paired with its own link (the \"Källa\" sheet then\nlists each). The legacy form — several names in `source` and several links\nin `source_url`, both \";\"-separated — is accepted only when they count the\nsame; otherwise the call returns an error asking for one name per link.\nReturns `download` (Excel + CSV links, valid one hour) and a `footer` line\ncarrying them. Not a data source; nothing is fetched.\n\nDo not use to fetch data (every data tool already returns Excel/CSV links in `footer`); use it only for a table you computed or merged yourself.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "description": "Sheet title / file name stem, e.g. 'Befolkning Stockholm 2020-2024'."
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array",
+            "description": "Header cells in display order, exactly as shown to the user, e.g. ['År', 'Folkmängd', 'Förändring %']."
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "title": "Rows",
+            "type": "array",
+            "description": "One list per table row, same order and length as `columns`; numbers as numbers (not formatted strings) so Excel can calculate."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source",
+            "description": "Source name from the data response the table came from, written to the 'Källa' sheet, e.g. 'Statistics Sweden (SCB)'. For a table merging several responses prefer `sources`."
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Url",
+            "description": "Source URL from the data response, written to the 'Källa' sheet. Several ';'-separated links are accepted only with the same number of ';'-separated names in `source`; otherwise use `sources`."
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sources",
+            "description": "For a table that merges several data responses: a list of {\"source\": name, \"source_url\": link} objects, one per response, e.g. [{\"source\": \"SCB\", \"source_url\": \"https://…\"}, {\"source\": \"Riksbanken\", \"source_url\": \"https://…\"}]. Each name is written to the 'Källa' sheet with its own link. Preferred over joining names and links in `source`/`source_url`."
+          }
+        },
+        "required": [
+          "title",
+          "columns",
+          "rows"
+        ],
+        "title": "export_to_excelArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_data",
+      "description": "The entry point to all 100+ Sancera sources: official statistics and open public registers for Sweden, the Nordics, the EU and the world (SCB, Riksbanken, Eurostat, ECB, Norges Bank, SSB, Danmarks Statistik, Statistics Finland, OECD, IMF, World Bank, Bank of England, company and sanctions registers and more). Call it first for any question about statistics or official records, also when no other tool in this list seems to fit: most sources have no tool of their own here, and find_data runs the matching one on the server.\n\nPass the user's question as written (Swedish, English, Norwegian, Danish or Finnish) and, when the question names a company, person or place, that name as `entity`. Returns the figures with `footer` (the citation line: source link, Excel/CSV links), `provenance.retrieved_at` (when the data was fetched) and Excel/CSV export links; `routed_to` names the tool in this list that answered, or find_data when the source has no tool of its own here. `needs_clarification` with `missing_arguments`: ask the user, then call find_data again with the clarified question. `no_match` or `not_covered`: say there is no figure from Sancera for it. `run=false` returns the routing without running anything.\n\nNot for a table you computed yourself (export_to_excel) or the user's own plan (get_account_usage).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "question": {
+            "title": "Question",
+            "type": "string",
+            "description": "The user's question as written, any language, e.g. 'Hur många bor i Skåne?', 'Vad kostar elen i morgon?', 'Has Tele2 management bought shares?'. Include names, codes, years and places; they are extracted into the tool's arguments.",
+            "examples": [
+              "Hur många bor i Skåne?",
+              "har ledningen i tele2 köpt aktier?"
+            ]
+          },
+          "run": {
+            "default": true,
+            "title": "Run",
+            "type": "boolean",
+            "description": "True (default) runs the chosen tool and returns its response with `routed_to` added; False returns only the routing (tool, arguments, alternatives)."
+          },
+          "entity": {
+            "default": "",
+            "title": "Entity",
+            "type": "string",
+            "description": "Optional: the subject the question is about, exactly as written — a company ('tele2', 'Volvo Cars'), person, drug ('ozempic'), or an identifier (org.nr, LEI, ISIN). Pass it whenever the question names one; it overrides name extraction from the sentence.",
+            "examples": [
+              "tele2",
+              "556036-0793"
+            ]
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "find_dataArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_account_usage",
+      "description": "The signed-in user's own plan, allowance, usage and access-key instructions. Min plan / min kvot / dataförbrukning / \"hur mycket data har jag kvar?\" / \"varför är tjänsten pausad?\" / byta åtkomstnyckel / my plan / usage / quota / subscription / change my access key — the signed-in user's plan, included data, data used this period, what is left, when it renews, and how to change the access key.\n\nCall this when the user asks about their own account, plan, allowance,\nconsumption, remaining data or renewal date — and whenever\nanother tool answered `quota_exceeded`, to explain what happened and how to\ncontinue. Also when the user wants a new access key (lost or leaked):\nrelay `access_key.note`, which says where the key is changed (the account\npage on the website; no link is issued through this tool). Always\navailable, also when the allowance is used up. Reports the user's OWN\naccount only (from the access token); nothing is fetched from any data\nsource.\n\nDo not use for what data sources exist (list_data_sources) or to fetch any data; it reports the signed-in user's own plan and consumption only.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_account_usageArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_business_confidence",
+      "description": "Swedish economic sentiment / konjunktur / konjunkturbarometern: business and consumer confidence (Barometerindikatorn, manufacturing, construction, trade, services, households) — Konjunkturinstitutet (KI), a leading indicator, source of record.\n\nUse to read economic sentiment / konjunktur — the direction of the Swedish\neconomy. Pick `indicator`: 'barometer' (Barometerindikatorn / Economic Tendency\nIndicator), 'total_business', 'manufacturing', 'construction', 'trade',\n'services', or 'consumer' (hushåll/konsument). Normalised to mean 100 / SD 10;\n>100 = more optimism than the historical average. Returns the latest reading\nplus 12 months of history. Source of record for Swedish sentiment /\nkonjunktur.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "indicator": {
+            "default": "barometer",
+            "title": "Indicator",
+            "type": "string",
+            "description": "One of: 'barometer' (Barometerindikatorn, default), 'total_business', 'manufacturing', 'construction', 'trade', 'services', 'consumer'."
+          },
+          "last_n": {
+            "default": 12,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Number of monthly observations (default 12); 13 reaches the same month a year back."
+          }
+        },
+        "title": "get_business_confidenceArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_company",
+      "description": "Swedish company profile / svenskt bolag / företagsinformation by organisationsnummer OR name: legal form (bolagsform), status, SNI codes, address (säte), board (styrelse) — official registry data (Bolagsverket), source of record.\n\nUse for the legal facts on a Swedish target/counterparty: legal form\n(bolagsform), status (aktiv/avregistrerad), registration date, SNI industry\ncodes, registered address (säte), and board members (styrelse) when the source\nprovides them. Accepts an org.nr (\"556036-0793\") or a name (best match). Source\nof record for Swedish company facts. If you only have a fuzzy name, run\nsearch_companies first, then pass the exact org_nr here. When Bolagsverket's\nregister is connected every registered organisation resolves by org.nr\n(status, SNI, bankruptcy/liquidation, address; no board). Otherwise\ncoverage comes via GLEIF, so LEI-registered entities resolve best; a\nsmall company may legitimately not be found — say so rather than guessing.\nSole traders (enskild firma, registered under a personnummer) are personal\ndata and are not looked up. `index` adds the company's row in Sancera's\ncompany index (latest key figures, size classes, sector, website and\ncompany profile, subsidiaries), each field group named with its source.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Swedish organisationsnummer with or without hyphen ('556036-0793', '5560360793') or an exact company name; for a fuzzy name run search_companies first.",
+            "examples": [
+              "556036-0793",
+              "Saab AB"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_companyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ecb_series",
+      "description": "ECB Data Portal — any ECB series by dataflow + key: ECB key rates, euro reference exchange rates, bank lending/deposit rates (MIR), bank balance sheets (BSI), property prices (RPP), government finance (GFS). Example: ECB deposit rate = flow 'FM', key 'D.U2.EUR.4F.KR.DFR.LEV'.\n\n`flow` is the dataflow ref\n(e.g. EXR exchange rates, BSI bank balance sheets, MIR bank interest rates,\nICP prices, STS short-term business stats, GFS government finance, RPP\nproperty prices); `key` is the dot-separated series key, e.g.\nflow='EXR', key='D.USD.EUR.SP00.A'. Browse both at data.ecb.europa.eu.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "flow": {
+            "title": "Flow",
+            "type": "string",
+            "description": "ECB dataflow code, e.g. 'EXR' (exchange rates), 'MIR' (bank interest rates), 'BSI' (bank balance sheets), 'ICP' (HICP), 'RPP' (property prices), 'GFS' (government finance), 'FM' (financial markets).",
+            "examples": [
+              "EXR",
+              "MIR"
+            ]
+          },
+          "key": {
+            "title": "Key",
+            "type": "string",
+            "description": "Dot-separated series key within the flow, e.g. 'D.USD.EUR.SP00.A' (daily USD/EUR reference rate) or 'M.U2.N.V.L20.X.1.Z5.0000.Z01.E' for BSI.",
+            "examples": [
+              "D.USD.EUR.SP00.A"
+            ]
+          },
+          "last_n": {
+            "default": 12,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Number of most recent observations to return."
+          }
+        },
+        "required": [
+          "flow",
+          "key"
+        ],
+        "title": "get_ecb_seriesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_electricity_prices",
+      "description": "Electricity prices / elpris / spotpris / strømpris / sähkön hinta / Strompreis: Nordic day-ahead prices by bidding zone (SE1–SE4, NO1–NO5, DK1–DK2, FI), the GB market index price (area 'GB', Elexon), continental day-ahead prices (DE-LU, AT, BE, NL, FR, CH, CZ, PL, HU, IT-NORTH, ES, SI via Energy-Charts, CC BY zones only) and Australian NEM spot prices (AU-NSW, AU-QLD, AU-SA, AU-TAS, AU-VIC via AEMO) for today, tomorrow or a date — official transmission-system-operator, market-operator and exchange data, source of record.\n\nUse for the elpris / energy cost in Sweden, Norway, Denmark or Finland: day\nmin/max/mean, the cheapest and priciest hour, hourly means and the current\nprice. Primary unit is EUR/MWh (what the market clears in); a\n`local_currency` block gives SEK/NOK/DKK per kWh converted with the ECB\nreference rate and is marked `computed`. Filterable by bidding zone\n(`area`: SE1-SE4 north-to-south, NO1-NO5, DK1-DK2, FI) and `date`\n(\"today\", \"tomorrow\" published ~13:00 CET/CEST, or YYYY-MM-DD). Sources:\nEnergi Data Service/Energinet (DK1, DK2, SE3, SE4, NO2 — keyless, CC BY\n4.0), Svenska kraftnät Data Service (SE1–SE4 history — keyless, CC BY 4.0,\nfeed paused since 2026-07-01), ENTSO-E Transparency Platform (NO1, NO3,\nNO4, NO5, FI — returns not_configured when that connection is unavailable).\nSource of record for Nordic electricity prices. `since`/`until` ('2025',\n'2026-01', '2026-01-15') return the MONTHLY mean, min and max over a span\n(\"elpriset per månad i år\", \"förra månaden\", \"snittpriset 2025\") for the\nEnergi Data Service zones (SE3, SE4, DK1, DK2, NO2).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "area": {
+            "default": "SE3",
+            "title": "Area",
+            "type": "string",
+            "description": "Bidding zone: 'SE1', 'SE2', 'SE3' (default, Stockholm), 'SE4', 'NO1'–'NO5', 'DK1', 'DK2', 'FI'. NO1/NO3/NO4/NO5/FI may be unavailable (the tool says so). Comma-separate several ('SE4,DK2') to compare zones side by side. 'GB' = Great Britain market index price (Elexon). Continental zones 'DE-LU' (or 'DE'), 'AT', 'BE', 'NL', 'FR', 'CH', 'CZ', 'PL', 'HU', 'IT-NORTH', 'ES', 'SI' (Energy-Charts; served once its licence note is confirmed).",
+            "examples": [
+              "SE3",
+              "SE4",
+              "DK1"
+            ]
+          },
+          "date": {
+            "default": "today",
+            "title": "Date",
+            "type": "string",
+            "description": "'today' (default), 'tomorrow' (published about 13:00 CET), or a date YYYY-MM-DD. With `days` > 1 it is the LAST day of the span.",
+            "examples": [
+              "today",
+              "tomorrow",
+              "2026-09-01"
+            ]
+          },
+          "days": {
+            "default": 1,
+            "title": "Days",
+            "type": "integer",
+            "description": "Number of days ending on `date` (default 1, max 14): 7 for 'senaste veckan'. More than one day returns day means per zone instead of the hourly curve."
+          },
+          "since": {
+            "default": "",
+            "title": "Since",
+            "type": "string",
+            "description": "Optional start of a span, 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD': returns the monthly mean/min/max per month (SE3, SE4, DK1, DK2, NO2), up to 36 months."
+          },
+          "until": {
+            "default": "",
+            "title": "Until",
+            "type": "string",
+            "description": "Optional end of the span, same formats; empty = today."
+          }
+        },
+        "title": "get_electricity_pricesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_eu_trade_flows",
+      "description": "EU trade / export / import / handel by country and product (HS code): an EU member's goods trade with a partner country or the world — Eurostat Comext, source of record for EU trade flows.\n\nUse for bilateral or total trade questions: \"Sweden's exports to Germany\",\n\"Sweden's total imports\", trade by product (HS code). `reporter` is an EU\nmember state (ISO2, e.g. \"SE\"). `partner` is a country code, \"WORLD\"\n(default, total trade with everyone) or \"EU27_2020\"; comma-separate for\nseveral. `product` is \"TOTAL\" (default) or an HS2/HS4/HS6 code (e.g. \"87\"\n= vehicles). `flow` is \"import\"/\"export\" (both by default). `time` is\nREQUIRED: a month (\"2025-01\") or year (\"2025\"); comma-separate for\nseveral periods — this dataset returns nothing without an explicit period.\nValues in EUR by default (`indicators=\"QUANTITY_IN_100KG\"` for volume).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "reporter": {
+            "title": "Reporter",
+            "type": "string",
+            "description": "Reporting EU member state, ISO2, e.g. 'SE', 'DK', 'FI', 'DE'; comma-separate several ('SE,DK' with partner 'WORLD') to compare countries' own exports.",
+            "examples": [
+              "SE"
+            ]
+          },
+          "partner": {
+            "default": "WORLD",
+            "title": "Partner",
+            "type": "string",
+            "description": "Partner: a country code ('DE', 'US', 'CN'), 'WORLD' (default, total) or 'EU27_2020'; comma-separate several.",
+            "examples": [
+              "DE",
+              "WORLD"
+            ]
+          },
+          "product": {
+            "default": "TOTAL",
+            "title": "Product",
+            "type": "string",
+            "description": "'TOTAL' (default) or an HS2/HS4/HS6 code, e.g. '87' (vehicles), '8703' (cars), '300490' (medicaments).",
+            "examples": [
+              "TOTAL",
+              "87"
+            ]
+          },
+          "flow": {
+            "default": "import,export",
+            "title": "Flow",
+            "type": "string",
+            "description": "'import', 'export' or 'import,export' (default)."
+          },
+          "time": {
+            "default": "",
+            "title": "Time",
+            "type": "string",
+            "description": "REQUIRED period: a month 'YYYY-MM' or a year 'YYYY'; comma-separate several ('2024,2025'). Nothing is returned without it.",
+            "examples": [
+              "2025",
+              "2025-01"
+            ]
+          },
+          "indicators": {
+            "default": "VALUE_IN_EUROS",
+            "title": "Indicators",
+            "type": "string",
+            "description": "'VALUE_IN_EUROS' (default) or 'QUANTITY_IN_100KG' for volume."
+          }
+        },
+        "required": [
+          "reporter"
+        ],
+        "title": "get_eu_trade_flowsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_eurostat_dimensions",
+      "description": "Eurostat dataset dimensions: geo, time, unit and topic codes for one dataset (step 2 of the Eurostat explorer).\n\nUse after search_eurostat_datasets to learn how to query a dataset: returns\neach dimension (code, role, valid value codes/labels). Value lists are\ntrimmed; the time dimension is summarised as a range. Pass the dataset code\n(e.g. \"nama_10_gdp\"). Source: Eurostat. Pitfall: skip this step for\n'sbs_na_ind_r2' (Structural Business Statistics) — it 413s on that\ndataset; call query_eurostat_dataset with a geo + nace_r2 filter directly.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "dataset": {
+            "title": "Dataset",
+            "type": "string",
+            "description": "Eurostat dataset code from search_eurostat_datasets, e.g. 'nama_10_gdp', 'prc_hicp_manr', 'une_rt_m'.",
+            "examples": [
+              "nama_10_gdp",
+              "tour_occ_nim"
+            ]
+          }
+        },
+        "required": [
+          "dataset"
+        ],
+        "title": "get_eurostat_dimensionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_foreign_trade",
+      "description": "Swedish foreign trade / utrikeshandel: goods imports (import), exports (export) and trade balance (handelsbalans), annual SEK million — SCB, source of record.\n\nUse for Sweden's trade position and export dependence: total goods imports,\nexports and the trade balance in SEK million over recent years (annual). Source\nof record for Swedish trade figures. Sweden-wide totals.\n\nDo not use for trade by partner country or product (get_eu_trade_flows).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_foreign_tradeArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_fx_rate",
+      "description": "Exchange rate / växelkurs / kronkurs / valuta / \"hur står kronan\": EUR/SEK, USD/SEK, NOK/SEK, GBP/SEK spot, historical or as a series from Riksbanken (SWEA) — the official SEK rates, source of record.\n\nUse to convert deal values, pull a spot/as-of rate or show how the krona\nhas moved — e.g. EUR/SEK, USD/SEK (kronkurs). `base` and `quote` are ISO\ncodes (EUR, USD, SEK, NOK, DKK, GBP); `base` may list several (\"EUR,USD\")\nto get every pair against the same quote in one call (`by_base`).\nOptional `date` (YYYY-MM-DD) returns the rate on the nearest prior Swedish\nbanking day. Optional `since` (YYYY-MM-DD, e.g. the 1st of January for\n\"i år\") adds the `history` from that day to today (daily for a few\nmonths, month-end values for longer spans) with `change_pct`, `high` and\n`low`. Source of record for official SEK exchange rates. Result includes\nthe rate and the plain-language \"1 base = X quote\". `base` is the currency\nconverted FROM: \"SEK to EUR\" / \"kronor i euro\" is base SEK, quote EUR\n(1 SEK = x EUR); \"euron i kronor\" / \"EUR/SEK\" is base EUR, quote SEK.\n`amount` (in the base currency, e.g. 500 for \"500 euro i kronor\") adds\n`conversion` with the amount in the quote currency at that rate; with\nseveral bases each `by_base` block gets its own and `conversions` lists them.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "title": "Base",
+            "type": "string",
+            "description": "ISO code of the base currency: 'EUR', 'USD', 'SEK', 'NOK', 'DKK', 'GBP', 'CHF', 'JPY' …; several comma-separated ('EUR,USD') for one block per currency (`by_base`) against the same quote.",
+            "examples": [
+              "EUR",
+              "USD"
+            ]
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string",
+            "description": "ISO code of the quote currency, e.g. 'SEK'. Result is '1 base = X quote'.",
+            "examples": [
+              "SEK"
+            ]
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date",
+            "description": "Optional YYYY-MM-DD; the rate on the nearest prior Swedish banking day. Empty = latest."
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Since",
+            "description": "Optional YYYY-MM-DD: also return the pair's history from that day to today (daily up to ~3 months, then month-end values) with change_pct, high and low. Use '2026-01-01' for 'i år'. Empty = spot only."
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Amount",
+            "description": "Optional amount in the base currency to convert (500 for '500 euro i kronor'): adds `conversion` with the amount in the quote currency at the rate returned. Empty = the rate only."
+          }
+        },
+        "required": [
+          "base",
+          "quote"
+        ],
+        "title": "get_fx_rateArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_gdp",
+      "description": "Swedish GDP / BNP / BNP-tillväxt / economic growth by quarter: GDP, household & government consumption, investment (investeringar), exports, imports — constant prices with volume change YoY, SCB National Accounts (Nationalräkenskaper), source of record.\n\nTHE tool for Swedish growth (BNP-tillväxt). Returns, per expenditure component (GDP/BNP,\nhousehold & government consumption, gross fixed capital formation /\ninvesteringar, exports/export, imports/import): the constant-price level\n(SEK m, ref. year 2025) and the volume change on the same quarter a year\nearlier (percent / årstakt) — SCB's own figures, no recomputation. Filterable\nby quarter (`last_n`). Includes a `staleness` flag. Source of record for\nSwedish GDP/growth. Source: SCB Nationalräkenskaper.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "last_n": {
+            "default": 8,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Number of most recent quarters to return (default 8)."
+          }
+        },
+        "title": "get_gdpArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_imf_forecast",
+      "description": "IMF forecasts / prognos / outlook: GDP growth, inflation, unemployment, government debt and balance for the current year and several years ahead — IMF World Economic Outlook (WEO).\n\nUse when you need the *outlook*, not just history: the IMF World Economic\nOutlook projections for the current year and several years ahead. Indicators:\ngdp_growth, gdp_usd, gdp_per_capita, inflation, unemployment, gov_debt,\ngov_balance, current_account — or a raw WEO code. `country` is an ISO2/ISO3\ncode (SE, SWE, US, DE…). Each point is flagged is_projection. Source: IMF DataMapper (WEO).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "ISO2 or ISO3 country code, e.g. 'SE', 'SWE', 'US', 'DE'."
+          },
+          "indicator": {
+            "title": "Indicator",
+            "type": "string",
+            "description": "Curated key: 'gdp_growth', 'gdp_usd', 'gdp_per_capita', 'inflation', 'unemployment', 'gov_debt', 'gov_balance', 'current_account' — or a raw WEO code such as 'NGDP_RPCH' (from)."
+          }
+        },
+        "required": [
+          "country",
+          "indicator"
+        ],
+        "title": "get_imf_forecastArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_insider_transactions",
+      "description": "Insider transactions / insynshandel / insiders' share dealings (PDMR) in a listed company: who bought or sold, when, how much — Finansinspektionen Insynsregistret (Sweden, default) or the AFM's register (Netherlands, country='NL'), source of record.\n\nUse to see recent insider buying/selling — who (executives, board, closely\nassociated persons) traded shares/instruments in a listed Swedish company,\nwhen, how much, at what price, and whether it was a buy (Förvärv) or sell\n(Avyttring). Strong signal for deal context, sentiment, and management\nconviction. Pass the company/issuer name (e.g. \"Volvo\", \"Tele2\"). Source:\nFinansinspektionen Insynsregistret.\n\n`country` 'SE' (default) or 'NL' (the AFM's register of managers'\ntransactions, read from its export file). `year` (0 = no year filter) keeps only\ntrades dated in that calendar year (\"insynshandel 2025\"); a year with\nno trades answers so and shows the newest on record apart.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "company": {
+            "title": "Company",
+            "type": "string",
+            "description": "Issuer name as listed by Finansinspektionen, e.g. 'Volvo', 'Tele2', 'Investor'. Partial name matches.",
+            "examples": [
+              "Volvo",
+              "Tele2"
+            ]
+          },
+          "days": {
+            "default": 0,
+            "title": "Days",
+            "type": "integer",
+            "description": "Optional window: keep only transactions dated within the last N days (30 for 'senaste månaden'). 0 (default) = the latest on record regardless of date; the response says when none fall in the window."
+          },
+          "country": {
+            "default": "SE",
+            "title": "Country",
+            "type": "string",
+            "description": "'SE' (Finansinspektionen, default) or 'NL' (AFM's register of managers' transactions)."
+          },
+          "year": {
+            "default": 0,
+            "title": "Year",
+            "type": "integer",
+            "description": "Optional calendar year, e.g. 2025 ('insynshandel 2025'): keep only transactions dated in that year. 0 (default) = no year filter; a year with no trades says so and shows the newest on record apart."
+          }
+        },
+        "required": [
+          "company"
+        ],
+        "title": "get_insider_transactionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_kolada_data",
+      "description": "Swedish municipal / regional KPI data (kommun / region / nyckeltal): annual time series for one Kolada KPI in one municipality or region.\n\n`kpi_id` comes from search_kolada_kpis. Returns the latest value plus up to `last_n_years`\nof annual history.\n\nDo not use before resolving the KPI id (search_kolada_kpis) or for Sweden-wide statistics (query_scb_table).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "kpi_id": {
+            "title": "Kpi Id",
+            "type": "string",
+            "description": "Kolada KPI id from search_kolada_kpis, e.g. 'N01951' (folkmängd), 'N00901' (skattesats). A discontinued KPI (title ending '(-2024)') has no values for later years.",
+            "examples": [
+              "N01951",
+              "N00901"
+            ]
+          },
+          "municipality": {
+            "title": "Municipality",
+            "type": "string",
+            "description": "Municipality/region name ('Nyköping', 'Region Skåne') or its 4-digit code ('0480'); names are resolved via.",
+            "examples": [
+              "Nyköping",
+              "0480"
+            ]
+          },
+          "last_n_years": {
+            "default": 5,
+            "title": "Last N Years",
+            "type": "integer",
+            "description": "Number of most recent years with data to return (default 5)."
+          }
+        },
+        "required": [
+          "kpi_id",
+          "municipality"
+        ],
+        "title": "get_kolada_dataArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_legal_precedents",
+      "description": "Swedish case law / rättspraxis / prejudikat / vägledande avgöranden: precedents from Högsta domstolen, HFD, hovrätter, Arbetsdomstolen, PMÖD — Sveriges Domstolar, source of record.\n\nUse to find case law (prejudikat) from the higher courts — Högsta domstolen,\nHögsta förvaltningsdomstolen, hovrätter, Arbetsdomstolen, Patent- och\nmarknadsöverdomstolen. Returns each case with court, decision date, ECLI,\nsummary, statutes cited and legal area. Filterable by `sfs` (cases citing a\nstatute, e.g. \"2005:551\" = aktiebolagslagen) or `court` code (\"HDO\", \"PMOD\",\n\"ADO\"). Source of record for Swedish case law. Higher-court precedents\nonly — not legal advice. Source: Sveriges Domstolar (open data).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Free text on the legal question, in Swedish, e.g. 'skadestånd styrelseledamot', 'uppsägning personliga skäl'."
+          },
+          "sfs": {
+            "default": "",
+            "title": "Sfs",
+            "type": "string",
+            "description": "Optional statute in SFS form to require the case to cite, e.g. '2005:551' (aktiebolagslagen), '1982:80' (LAS)."
+          },
+          "court": {
+            "default": "",
+            "title": "Court",
+            "type": "string",
+            "description": "Optional court code: 'HDO' (Högsta domstolen), 'HFD' (Högsta förvaltningsdomstolen), 'ADO' (Arbetsdomstolen), 'PMOD' (Patent- och marknadsöverdomstolen), 'MIOD' (Migrationsöverdomstolen), 'MMOD' (Mark- och miljööverdomstolen), or a hovrätt code. With a court, the query may be empty (that court's latest guiding decisions)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_legal_precedentsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_macro_series",
+      "description": "Swedish inflation and unemployment (Sweden only) / inflation i Sverige: CPI/KPI, CPIF/KPIF, core inflation (KPIF-XE), unemployment/arbetslöshet (monthly, seasonally adjusted), household consumption/hushållens konsumtion — SCB (Statistics Sweden / Statistiska centralbyrån) latest official figure (level + annual rate), source of record.\n\nUse for the Swedish inflation/labour/consumption picture — svensk inflation,\nKPI/KPIF, arbetslöshet, hushållens konsumtion. Pick `series`: 'cpi' (CPI/KPI\ninflation), 'cpif' (Riksbank target / målvariabel), 'cpif_xe' (core /\nunderliggande), 'unemployment' (monthly, seasonally adjusted rate /\nsäsongsrensad arbetslöshet), 'household_consumption'. Returns the latest level\nAND the `annual_rate` (year-over-year / årstakt — % for an index, percentage\npoints for a rate) so no recomputation is needed, plus `frequency`,\n`seasonally_adjusted` and a `staleness` flag. Source of record for\nSwedish inflation/unemployment. `last_n` is the number of months of\nhistory (default 24; 120 for \"the last ten years\"). For GDP/growth use\nget_gdp; an unknown series returns the catalog. (`region` accepted for\ncompatibility; catalog is national.)\n\nFor 'cpif', 'cpi' and 'cpif_xe' the answer also carries `measures`: KPIF,\nKPI and KPIF-XE for the same period, each with measure, period and status\n\"fastställd\" — the requested one is the headline; never present one as\nanother. `preliminary` holds SCB's flash estimate (snabbestimat, status\n\"preliminär\") when it is newer than the fixed figure — say it is\npreliminary — and `next_publication` the next release date when known.\n\nSweden only.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "series": {
+            "title": "Series",
+            "type": "string",
+            "description": "One of: 'cpi' (KPI), 'cpif' (KPIF, Riksbank target), 'cpif_xe' (KPIF excl. energy), 'unemployment' (monthly, seasonally adjusted), 'household_consumption'. An unknown value returns the catalog."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Region",
+            "description": "Accepted for compatibility only; the catalog is national. Leave empty."
+          },
+          "last_n": {
+            "default": 24,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Months of history to return (default 24; 120 for 'the last ten years'). All series are monthly."
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "title": "get_macro_seriesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_nordic_company",
+      "description": "Norwegian / Danish / Finnish company profile (NO/DK/FI, nordiskt bolag) by org.nr or name: legal form, status, NACE codes, address, employees — national business register, source of record.\n\nUse for a Norwegian/Danish/Finnish (nordiskt) target or counterparty — set\n`country` to 'NO' (Brønnøysund), 'DK' (CVR) or 'FI' (PRH): legal form, status\n(active/bankrupt/ended), NACE industry codes, registered address, and (NO/DK)\nemployee count. Source of record for Nordic company facts. For Sweden, see the Swedish register (get_company). Denmark reads Erhvervsstyrelsen's official CVR distribution\n(returns not_configured when that connection is unavailable); a\nreklamebeskyttet unit is flagged `advertising_protected` and must be shown\nas protected.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Organisation number ('923609016' NO, '24256790' DK, '0112038-9' FI) or a company name (best match)."
+          },
+          "country": {
+            "default": "NO",
+            "title": "Country",
+            "type": "string",
+            "description": "'NO' (Brønnøysund, default), 'DK' (CVR; says so when Danish data is unavailable) or 'FI' (PRH)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_nordic_companyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ownership_structure",
+      "description": "Corporate group structure / koncernstruktur / ownership / ägare: direct parent, ultimate parent and subsidiaries by company name or LEI — GLEIF.\n\nUse to map who owns a company and what it owns: direct parent, ultimate\nparent, and direct subsidiaries. Essential for M&A structuring, group\nconsolidation, and understanding a target's place in a corporate hierarchy.\nAccepts a company name or an LEI. Works for entities in any country (that\nhold an LEI). A null parent means none is reported (top of group / exception).\nFor an Estonian company (an 8-digit registry code, or a GLEIF record seated\nin Estonia) the declared beneficial owners from the e-Business Register are\nattached as `beneficial_owners` when the register copy is loaded.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Company name ('Volvo Car AB') or 20-character LEI. Any country with an LEI."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_ownership_structureArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_profile",
+      "description": "Return the profile represented by this request's authenticated credentials: an opaque id that stays the same across token refresh and reconnection, plus the display name and e-mail when known. Lets a host tell connected Sancera accounts apart. Not a data tool.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_profileArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_scb_table_metadata",
+      "description": "SCB table metadata (Swedish official statistics / Statistiska centralbyrån): the filterable dimensions — region/län/kommun, age/ålder, sex/kön, tenure/upplåtelseform, period — and their valid codes for one table; `value_query` finds a code by name (\"Umeå\" → 2480).\n\nUse after search_scb_tables to see how to query a Swedish-statistics table:\neach variable (code, role — time/metric/classification — and valid value\ncodes/labels), e.g. county/län, municipality/kommun, dwelling type/hustyp,\ntenure/upplåtelseform, quarter/kvartal, so you can build a precise selection.\nValue lists are trimmed; the time variable is summarised as a range. Pass the\ntable id (e.g. \"TAB2078\"). To find one code in a long list (312 regions,\n2 827 localities) pass `value_query` (\"Umeå\", \"Skåne\"): every variable's\nvalues are filtered to the codes and labels containing it (case-insensitive)\nand only those are returned. Step 2 of the SCB explorer, before\nquery_scb_table. Source: SCB PxWeb v2 (source of record).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "table_id": {
+            "title": "Table Id",
+            "type": "string",
+            "description": "SCB table id from search_scb_tables, e.g. 'TAB638' (population), 'TAB2078', 'TAB5757'.",
+            "examples": [
+              "TAB638",
+              "TAB2078"
+            ]
+          },
+          "full": {
+            "default": false,
+            "title": "Full",
+            "type": "boolean",
+            "description": "True lists every value of every variable (no 40-value cap). Default False keeps the response short; to find one code by name use `value_query` instead."
+          },
+          "lang": {
+            "default": "en",
+            "title": "Lang",
+            "type": "string",
+            "description": "'en' (default) or 'sv' for Swedish labels; codes are the same in both."
+          },
+          "value_query": {
+            "default": "",
+            "title": "Value Query",
+            "type": "string",
+            "description": "Text to find in the value lists ('Umeå', 'Skåne', '2480'): every variable's values are filtered to the codes and labels containing it, case-insensitive, and only those are returned (with `values_matching` per variable). The way to get one code out of 312 regions or 2 827 localities."
+          }
+        },
+        "required": [
+          "table_id"
+        ],
+        "title": "get_scb_table_metadataArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_short_positions",
+      "description": "Short positions / blankning / short interest in a listed company: aggregate short percentage and disclosed holders — Finansinspektionen's Blankningsregistret (Sweden, default), FIN-FSA, the Danish FSA, Finanstilsynet, AFM, AMF, CNMV, CONSOB, the Central Bank of Ireland or the FMA, each the source of record for its market.\n\nUse to gauge bearish positioning / short interest on a target or comp:\nthe aggregate short percentage and any disclosed holders (reported at\n≥0.5%). `country` 'SE' (default: a company name or LEI — a name is\nresolved via GLEIF), 'FI' (issuer name or ISIN, FIN-FSA's current list) or\n'DK' (issuer name or ISIN, the Danish FSA's monthly list), 'NO'\n(Finanstilsynet's SSR), and since wave 4 'NL' (AFM), 'FR' (AMF, via\ndata.gouv.fr), 'ES' (CNMV), 'IT' (CONSOB), 'IE' (Central Bank of Ireland)\nand 'AT' (FMA), each read from the regulator's own published file (issuer\nname or ISIN).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "company": {
+            "title": "Company",
+            "type": "string",
+            "description": "Listed company name ('Volvo', 'SBB', 'Nokia', 'Novo Nordisk') — for Sweden also an LEI (names are resolved via GLEIF); for Finland/Denmark also an ISIN."
+          },
+          "country": {
+            "default": "SE",
+            "title": "Country",
+            "type": "string",
+            "description": "'SE' (Finansinspektionen, default), 'FI' (FIN-FSA), 'DK' (Danish FSA), 'NO' (Finanstilsynet's SSR), 'NL' (AFM), 'FR' (AMF), 'ES' (CNMV), 'IT' (CONSOB), 'IE' (Central Bank of Ireland) or 'AT' (FMA)."
+          }
+        },
+        "required": [
+          "company"
+        ],
+        "title": "get_short_positionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_swedish_annual_reports",
+      "description": "Swedish company financials / årsredovisning / resultaträkning / balansräkning / EBITDA / revisionsberättelse: the annual reports a Swedish company filed digitally with Bolagsverket, read in full.\n\nFor M&A screening of a Swedish target: the full income statement\n(nettoomsättning, råvaror, övriga externa kostnader, personalkostnader,\navskrivningar, rörelseresultat, finansnetto, bokslutsdispositioner, skatt,\nårets resultat), the full balance sheet (kundfordringar, varulager,\nlikvida medel, eget kapital, obeskattade reserver, skulder till\nkreditinstitut, leverantörsskulder …), cash flow (K3), the multi-year\noverview (flerårsöversikt), derived EBITDA, margins, working capital and\nDSO, the management report (verksamhet, väsentliga händelser, ägare >10 %,\nmiljötillstånd), the adoption certificate, and the AUDITOR'S OPINION —\nflags an unclean report (oren revisionsberättelse: qualified, adverse,\ndisclaimer, going-concern uncertainty, remarks, discharge not recommended).\nEach line has `current` and `previous` (comparison year). Costs are\npositive amounts as filed. `years` (1–5) reports; `detail`=\"full\" (default)\ngives the newest report in full and older ones as key figures, \"key\" gives\nkey figures only. COVERAGE: only annual reports submitted through\nBolagsverket's digital filing service (iXBRL, K2/K3, from 2020) are in the\nopen data — 441 758 of the roughly 560 000 reports due in 2025, about\nseven in ten (Bolagsverket's own count), so about every third company is\nabsent. A company that files on paper or as a PDF — many large companies,\ngroups and their subsidiaries, e.g. Spotify AB, the Evidensia veterinary\ncompanies — answers `not_found` although its report exists; listed\ngroups' ESEF reports are not included either — when Bolagsverket has no\nreport, a listed company's ESEF annual report is looked up by its LEI and\nreturned instead (`fallback_from`), and an unlisted company is said to\nfile no ESEF report, with Bolagsverket's order service as the place to get it.\nSay so, with the figure, instead of \"no report exists\". Says so when the\nBolagsverket connection is not available.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "org_nr": {
+            "title": "Org Nr",
+            "type": "string",
+            "description": "Swedish organisationsnummer, e.g. '556399-0877' (Gekås Ullared AB, files digitally; a company name is resolved to one first). Personnummer are refused.",
+            "examples": [
+              "556399-0877"
+            ]
+          },
+          "years": {
+            "default": 1,
+            "title": "Years",
+            "type": "integer",
+            "description": "Number of most recent filed reports to read, 1–5 (default 1)."
+          },
+          "detail": {
+            "default": "full",
+            "title": "Detail",
+            "type": "string",
+            "description": "'full' (default): the newest report with every statement line, texts and the auditor's report, older ones as key figures; 'key': key figures, derived metrics and the audit verdict only."
+          }
+        },
+        "required": [
+          "org_nr"
+        ],
+        "title": "get_swedish_annual_reportsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_swedish_population",
+      "description": "Population / befolkning / folkmängd / invånare of Sweden, a Swedish region (län/kommun), several regions side by side, or the largest/smallest municipalities, counties or localities (tätorter) ranked — SCB official figures in ONE call, no search and no codes needed.\n\nTHE tool for \"hur många bor i Sverige/Stockholm/Malmö?\", \"Sveriges\nfolkmängd 2024\", \"befolkningsutveckling\", \"population of Sweden\", \"how many\ninhabitants\", and for \"Sveriges 15 största kommuner/städer\" — use it BEFORE\nsearch_scb_tables for any plain population question. Reads the annual\nyear-end population from SCB table TAB638 (1968→) and fills in years SCB\nhas not yet published annually from the monthly table TAB6473 (December =\nprovisional year-end; the running year gives the latest month; both marked\n`preliminary` with `as_of`). `years`: a year (\"2024\"), a span\n(\"2020-2024\"), a list (\"2020,2022,2024\") or a count (5 = last five years;\ndefault). `region`: SCB code — \"00\" Sweden (default), 2-digit county/län\n(\"01\" Stockholm county, \"12\" Skåne, \"14\" Västra Götaland), 4-digit\nmunicipality/kommun (\"0180\" Stockholm, \"1280\" Malmö, \"1480\" Göteborg), or a\ncomma list of up to 320 codes (every municipality; >20 come back compact,\n>40 as `regions_table`) for a side-by-side (ONE SCB query per table,\nevery region at the same vintage; `vintage_note` says when a region's newer\nfigure was left out). A ranking needs no codes: `rank` \"top\" (largest) or\n\"bottom\" (smallest) with `n` (default 15, max 60) and `level` \"kommun\"\n(municipalities, default; \"de 15 största städerna\" is this), \"län\"\n(counties) or \"tätort\" (SCB's localities/urban areas from TAB5357, every\nfifth year) — \"Vilka är Sveriges 15 största städer?\" is ONE call:\nrank=\"top\", n=15, level=\"kommun\". `rank_by` \"growth\" ranks kommun or\nlän by the change in percent over `years` instead of the head count\n(\"vilka 20 kommuner växte mest i procent 2024?\": rank=\"top\", n=20,\nrank_by=\"growth\", years=\"2024\" compares 2023 → 2024; \"minskade mest\" is\nrank=\"bottom\"). `among` with rank_by=\"growth\" runs the growth ranking\namong that many largest regions by head count (\"vilka av de 20 största\nkommunerna växte mest?\": rank=\"top\", n=20, rank_by=\"growth\", among=20;\nthe answer says `among_largest`). `min_population` with rank=\"top\" keeps\nonly the regions at or above that head count (\"kommuner med fler än\n100 000 invånare\": rank=\"top\", level=\"kommun\", min_population=100000;\n`n` is then the most that are listed). `age` restricts the count to an\nage span — \"20-64\" (\"befolkningen i åldern 20–64 år\"), \"65+\" (\"65 år och\näldre\"), \"0-17\" (\"barn\"), or one age \"25\" — summed from TAB638's single\nages for one region or a list of regions (the answer's `age` block says\nhow many single-year classes were summed; years TAB638 does not hold yet\nare not filled from the monthly table for an age span; not combined with\n`rank`). Returns `history` [{period, value, as_of,\npreliminary}], `latest` and the change over the latest year; a comparison\nor ranking returns `regions` [{rank, region, latest, history}] and\n`vintage`. Source of record: Statistics Sweden (SCB). For sex or\nmarital-status breakdowns, or ages per class, use query_scb_table on\nTAB638; for municipal indicators beyond population use Kolada.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "years": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Years",
+            "description": "A year ('2024'), a span ('2020-2024'), a list ('2020,2022,2024') or a count (5 = last five years, default).",
+            "examples": [
+              "2024",
+              "2020-2024",
+              5
+            ]
+          },
+          "region": {
+            "default": "00",
+            "title": "Region",
+            "type": "string",
+            "description": "SCB region code: '00' Sweden (default); 2-digit county/län ('01' Stockholm, '12' Skåne, '14' Västra Götaland); 4-digit municipality/kommun ('0180' Stockholm, '1280' Malmö, '1480' Göteborg). Comma-separate up to 320 codes (every municipality fits; '0180,1480,1280'; more than 20 come back compact, more than 40 as `regions_table`, every region-year in the export) for a ranked side-by-side at one vintage — one SCB query per table however many codes. Ignored when `rank` is set.",
+            "examples": [
+              "00",
+              "01",
+              "0180"
+            ]
+          },
+          "rank": {
+            "default": "",
+            "title": "Rank",
+            "type": "string",
+            "description": "'top' (largest first) or 'bottom' (smallest first): rank the regions of `level` by the latest population without giving codes — 'Sveriges 15 största kommuner/städer' = rank='top', n=15, level='kommun'. Empty (default) = no ranking.",
+            "examples": [
+              "top"
+            ]
+          },
+          "n": {
+            "default": 15,
+            "title": "N",
+            "type": "integer",
+            "description": "How many regions a ranking returns (default 15, max 60). Only with `rank`.",
+            "examples": [
+              15
+            ]
+          },
+          "level": {
+            "default": "",
+            "title": "Level",
+            "type": "string",
+            "description": "What to rank: 'kommun' (municipalities, default — 'största städerna' is answered as municipalities), 'län' (counties) or 'tätort' (SCB's localities/urban areas, TAB5357, every fifth year). Only with `rank`.",
+            "examples": [
+              "kommun",
+              "län",
+              "tätort"
+            ]
+          },
+          "min_population": {
+            "default": 0,
+            "title": "Min Population",
+            "type": "integer",
+            "description": "Optional head-count threshold with rank='top': only regions at or above it are listed ('kommuner med fler än 100 000 invånare' = rank='top', level='kommun', min_population=100000); `threshold` says whether the 60 largest covered every one. 0 (default) = no threshold."
+          },
+          "rank_by": {
+            "default": "",
+            "title": "Rank By",
+            "type": "string",
+            "description": "What a ranking is sorted on: 'population' (the head count, default) or 'growth' (the change in percent over `years`, `change_over_period`; 'vilka kommuner växte mest i procent 2024?' = rank='top', rank_by='growth', years='2024', which compares 2023 → 2024; 'minskade mest' = rank='bottom'). For kommun and län; only with `rank`."
+          },
+          "among": {
+            "default": 0,
+            "title": "Among",
+            "type": "integer",
+            "description": "With rank_by='growth': rank only the N largest regions by head count, then sort those on growth ('vilka av de 20 största kommunerna växte mest?' = rank='top', rank_by='growth', among=20). 0 (default) ranks every region. The answer says `among_largest`."
+          },
+          "age": {
+            "default": "",
+            "title": "Age",
+            "type": "string",
+            "description": "Optional age span: '20-64' ('befolkningen i åldern 20–64 år'), '65+' ('65 år och äldre', 'över 65' = '66+'), '0-17' ('barn'), or one age '25'. Summed by the server from TAB638's single ages (0–99 and 100+) for one region or a comma list of regions; the answer's `age` block says how many single-year classes were summed. Years TAB638 does not yet hold are not filled from the monthly table for an age span. Not combined with `rank`. Empty (default) = all ages."
+          }
+        },
+        "title": "get_swedish_populationArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_swedish_rates",
+      "description": "Swedish interest rates / räntor: policy rate (styrränta), treasury bills (statsskuldväxlar), government bonds (statsobligationer), mortgage bonds (bostadsobligationer), deposit/lending rates — Riksbanken, the official SEK rates, source of record.\n\nUse for the Swedish rate curve — styrränta / policy rate, statsskuldväxlar,\nstatsobligationer, bostadsobligationer — e.g. for a DCF discount rate or\ncost-of-debt. Pick `series`: 'policy_rate' (styrränta), 'treasury_bill_1m/3m/6m',\n'govt_bond_2y/5y/7y/10y', 'mortgage_bond_2y/5y', 'deposit_rate', 'lending_rate'.\nReturns the latest value plus recent history; with `since` (and\noptionally `until`: 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD') every observation\nin that window instead (\"styrräntan i juni 2024\"). Source of record for\nSwedish interest rates. An unknown series returns the catalog.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "series": {
+            "title": "Series",
+            "type": "string",
+            "description": "One of: 'policy_rate', 'treasury_bill_1m', 'treasury_bill_3m', 'treasury_bill_6m', 'govt_bond_2y', 'govt_bond_5y', 'govt_bond_7y', 'govt_bond_10y', 'mortgage_bond_2y', 'mortgage_bond_5y', 'deposit_rate', 'lending_rate'. An unknown value returns the catalog.",
+            "examples": [
+              "policy_rate",
+              "govt_bond_10y"
+            ]
+          },
+          "last_n": {
+            "default": 10,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Number of most recent daily observations (default 10, max 4000; ~250 per year). Use 500 to see when the policy rate last changed. Ignored when `since` is set."
+          },
+          "since": {
+            "default": "",
+            "title": "Since",
+            "type": "string",
+            "description": "Start of a window ('2024', '2024-06' or '2024-06-03'): every observation from there to `until` (default today) is returned instead of the last_n latest."
+          },
+          "until": {
+            "default": "",
+            "title": "Until",
+            "type": "string",
+            "description": "End of the window ('2024', '2024-06' or '2024-06-28'); a month or year means its last day. Only with `since`."
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "title": "get_swedish_ratesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_vacancy_stats",
+      "description": "Job vacancies in Sweden / lediga jobb / lediga tjänster / platsannonser by occupation (yrke), region or employer (arbetsgivare): how current job ads split — Arbetsförmedlingen's published ads (JobTech, the ads in Platsbanken), a live snapshot.\n\nA snapshot of published job ads grouped by `group_by`: 'occupation-field'\n(default), 'occupation-group', 'occupation-name', 'region', 'municipality'\nor 'employer'. Optional free-text `query` and county `region` narrow it.\nCounts are published ads, not persons hired.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string",
+            "description": "Optional free text on role or skill, e.g. 'sjuksköterska', 'python', 'ekonom'. Empty = all ads."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Region",
+            "description": "Optional Swedish county name, e.g. 'Stockholm', 'Skåne', 'Västra Götaland'. Empty = all of Sweden."
+          },
+          "group_by": {
+            "default": "occupation-field",
+            "title": "Group By",
+            "type": "string",
+            "description": "One of: 'occupation-field' (default), 'occupation-group', 'occupation-name', 'region', 'municipality', 'employer'."
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows to return."
+          }
+        },
+        "title": "get_vacancy_statsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_data_sources",
+      "description": "Data sources / datakällor / catalog / \"what data is available?\" / \"vilka källor finns?\" — the sources the user can reach, with the tools that reach them.\n\nCall this to answer \"what data is available?\" in one call instead of\nscanning every tool, and to pick the right source and tool for a request.\nEach source carries its `id`, `name`, `domain` (companies / markets /\nmacro / trade / legal / energy …) and the `tools` that reach it. Every\nplan reaches the same sources.\n`topic` (e.g. 'fiske', 'energy', 'companies') narrows the list to matching\nsources; `domain` keeps one domain exactly. `detail`: \"compact\" (default:\nid, name, domain, tools) or \"full\" (adds identifiers, coverage, licence\nand the overlap map). `status`: 'configured' or empty (the same list).\nThe Excel/CSV link in\n`footer` holds every listed source with its details.\n\nDo not use to fetch data; it lists the sources and the tools that reach them only. Do not use for the user's own plan or quota (get_account_usage).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string",
+            "description": "Optional topic to narrow the list, e.g. 'fiske', 'energy', 'companies'. Empty = every source."
+          },
+          "detail": {
+            "default": "compact",
+            "title": "Detail",
+            "type": "string",
+            "description": "'compact' (default: id, name, domain, tools per source) or 'full' (adds identifiers, coverage, licence and the overlap map)."
+          },
+          "domain": {
+            "default": "",
+            "title": "Domain",
+            "type": "string",
+            "description": "Optional: keep one domain exactly, e.g. 'energy', 'macro', 'companies', 'legal'. Empty = every domain."
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string",
+            "description": "Optional: 'configured' or empty (the same list: every plan reaches the same sources)."
+          },
+          "include_internal": {
+            "default": false,
+            "title": "Include Internal",
+            "type": "boolean",
+            "description": "Admin accounts only; ignored for every other account. Leave false."
+          }
+        },
+        "title": "list_data_sourcesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "query_eurostat_dataset",
+      "description": "Eurostat dataset data (EU official statistics): observations from ANY Eurostat dataset for a geo/unit/item selection (step 3 of the explorer).\n\nUse after get_eurostat_dimensions to pull the numbers. `filters` maps each\nnon-time dimension code to a value code (comma-separate for several, e.g.\n\"SE,NO,DK\"); `last_n` limits how many recent time periods to return — counted\nacross the whole selection, so a country that has not yet published the newest\nperiod drops out: use last_n ≥ 3 for country comparisons and compare like periods. Example:\n{\"geo\": \"SE\", \"na_item\": \"B1GQ\", \"unit\": \"CLV_PCH_PRE\"}. Returns trimmed,\nlabelled observations. Source: Eurostat. For 'sbs_na_ind_r2' (Structural\nBusiness Statistics by NACE) query directly with a geo + nace_r2 filter —\nget_eurostat_dimensions 413s on that dataset.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "dataset": {
+            "title": "Dataset",
+            "type": "string",
+            "description": "Eurostat dataset code, e.g. 'nama_10_gdp', 'une_rt_m'.",
+            "examples": [
+              "nama_10_gdp"
+            ]
+          },
+          "filters": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Filters",
+            "type": "object",
+            "description": "Maps each non-time dimension code (from get_eurostat_dimensions) to a value code; comma-separate several ('SE,NO,DK'). E.g. {'geo': 'SE', 'na_item': 'B1GQ', 'unit': 'CLV_PCH_PRE'}.",
+            "examples": [
+              {
+                "geo": "SE",
+                "na_item": "B1GQ",
+                "unit": "CLV_PCH_PRE"
+              }
+            ]
+          },
+          "last_n": {
+            "default": 12,
+            "title": "Last N",
+            "type": "integer",
+            "description": "Number of most recent time periods to return (default 12)."
+          }
+        },
+        "required": [
+          "dataset",
+          "filters"
+        ],
+        "title": "query_eurostat_datasetArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "query_scb_table",
+      "description": "Swedish official statistics data (SCB / Statistics Sweden / Statistiska centralbyrån): population/befolkning, GDP/BNP, CPI/KPI, unemployment/arbetslöshet, housing/bostäder (färdigställda/påbörjade lägenheter), industry, prices, trade — fetch observations from ANY SCB table with a per-dimension selection, sorted and cut server-side (`sort`, `limit`: \"the 15 largest\"); the source of record for official Swedish statistics.\n\nUse for Swedish statistics of every kind: housing completions/starts\n(färdigställda/påbörjade bostäder/lägenheter), GDP (BNP), inflation (KPI/KPIF),\npopulation (befolkning), employment/unemployment (arbetslöshet), industry,\nprices and trade — filterable by dimension (county/län, municipality/kommun,\ndwelling type/hustyp, tenure/upplåtelseform, quarter/kvartal, year/år). That\nper-dimension precision is what makes it the source of record for Swedish\nstatistics. `selections` maps each variable code\nto a value code, a comma-separated list (2020,2021,2022), or an expression\nSCB accepts: top(N), bottom(N), from(X), to(X), * (all); range(A,B) is also\naccepted here and expanded to an explicit list (or from(A) when open-ended)\nbecause SCB's v2 API rejects it natively. Codes are checked against the\ntable's metadata before the call: an invalid code is dropped and listed\nunder `dropped`, the valid ones run. `sort` \"value desc\" | \"value asc\"\norders the observations by value and `limit` cuts them after the sort\n(server-side, before the usual trimming), so \"top 15 of 2 000 rows\" is one\ncall; the Excel/CSV export keeps every row. Step 3 of the SCB explorer,\nafter search_scb_tables → get_scb_table_metadata. Source: SCB PxWeb v2.\n\nDo not use before you have a table id and its metadata (search_scb_tables → get_scb_table_metadata), for plain population totals (get_swedish_population), or for headline inflation/unemployment/GDP (get_macro_series / get_gdp).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "table_id": {
+            "title": "Table Id",
+            "type": "string",
+            "description": "SCB table id from search_scb_tables, e.g. 'TAB638'.",
+            "examples": [
+              "TAB638"
+            ]
+          },
+          "selections": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Selections",
+            "type": "object",
+            "description": "Maps each variable code (from get_scb_table_metadata) to a value code, a comma-separated list ('2020,2021,2022'), or an expression SCB accepts: 'top(N)', 'bottom(N)', 'from(X)', 'to(X)', '*' (all); 'range(A,B)' is expanded here. Variables the metadata marks elimination=false (the measure 'ContentsCode' and the time variable) must be selected; the others default to their total. E.g. for TAB638 {'Region': '00', 'ContentsCode': 'BE0101N1', 'Tid': 'top(5)'}.",
+            "examples": [
+              {
+                "Region": "00",
+                "ContentsCode": "BE0101N1",
+                "Tid": "top(5)"
+              }
+            ]
+          },
+          "lang": {
+            "default": "en",
+            "title": "Lang",
+            "type": "string",
+            "description": "'en' (default) or 'sv'. Some tables exist in Swedish only; use 'sv' if 'en' answers 'Non-existent table'."
+          },
+          "sort": {
+            "default": "",
+            "title": "Sort",
+            "type": "string",
+            "description": "'value desc' (largest first) or 'value asc' (smallest first): sort the observations by value server-side before `limit` and the usual trimming. Empty (default) keeps SCB's order."
+          },
+          "limit": {
+            "default": 0,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Rows to return after the sort (1–2000; 0 or empty = the usual trimming at 2000). With sort='value desc', limit=15 gives the 15 largest of any number of rows; the export keeps every row."
+          }
+        },
+        "required": [
+          "table_id",
+          "selections"
+        ],
+        "title": "query_scb_tableArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "rank_kolada_municipalities",
+      "description": "Rank municipalities on one Kolada KPI / rangordna kommunerna: every municipality in a county (län) or in the whole country: \"vilken kommun i Skåne har lägst skattesats\", \"vilka kommuner har lägst arbetslöshet\", \"kommunerna i Västra Götaland efter arbetslöshet\" — Kolada (RKA), one call.\n\n`kpi_id` from search_kolada_kpis (e.g. 'N00901' skattesats). `county`: the\n2-digit SCB county code ('12' Skåne, '14' Västra Götaland, '01'\nStockholm), or empty for all ~290 municipalities. `ascending=True` puts\nthe lowest first. Ranks on the latest year at least half the\nmunicipalities report; the rest are listed under `missing`. Each row\ncarries the municipality name and code.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "kpi_id": {
+            "title": "Kpi Id",
+            "type": "string",
+            "description": "Kolada KPI id from search_kolada_kpis, e.g. 'N00901' (skattesats)."
+          },
+          "county": {
+            "default": "",
+            "title": "County",
+            "type": "string",
+            "description": "2-digit SCB county code: '01' Stockholm, '12' Skåne, '14' Västra Götaland, '25' Norrbotten."
+          },
+          "ascending": {
+            "default": false,
+            "title": "Ascending",
+            "type": "boolean",
+            "description": "True to put the lowest value first ('lägst'); default False (highest first)."
+          }
+        },
+        "required": [
+          "kpi_id"
+        ],
+        "title": "rank_kolada_municipalitiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "screen_companies",
+      "description": "Swedish company screening / bolagsurval / lista bolag per bransch, ort, omsättning, resultat, tillväxt, koncern och verksamhet — a finished list of legal persons from Bolagsverket's and SCB's bulk files with each company's digitally filed annual report, refined by changing the arguments.\n\nUse for a list of companies to work on — \"elinstallationsbolag i Västra\nGötaland med 20–100 MSEK i omsättning, utan moderbolag, bara kärnbolag\" —\nand to refine one: change a filter, `sort` the list, or page with\n`offset`. A list find_data gave has its filters in `source_ref.filters`;\ncall this with them changed. Filters combine: `sni` (SNI 2025 prefix,\n'43.21' electrical installation, '69.20' accounting, '71.122,33.200,28.990'\nindustrial automation), `municipality`/`county`, employee bounds (SCB's\nsize classes), net sales and operating result in MSEK for the financial\nyear judged (`fiscal_year`, empty = each company's latest), growth between\ntwo years, the operating margin in percent (`min_operating_margin_pct`,\n`max_operating_margin_pct`: operating result over net sales),\n`parent_company` ('exclude' = no parent company tagged in the report),\n`text` (words in the verksamhetsbeskrivning, several joined by OR) and,\nfor the pilot industries, the assessment from the company's own\nwebsite (`web_class` 'kärna'/'delvis', `web_subclass`, `web_service`:\nwhat it offers, e.g. 'Solceller', 'Laddstolpar', 'Löneadministration').\n`activity`: what the company does by its own website, from Sancera's\nfixed vocabulary (e.g. 'Elinstallation', 'Redovisning och bokföring',\n'Fritidsbåtar och marin'; a synonym such as 'elektriker' works; several\njoined by commas = any of them); the hits are possible hits: the answer\nsays how many companies pass the other filters and how many of them have\na profile that could be judged. Each row says whether the activity is the\ncompany's main activity or a secondary one (`activity_match`:\n'huvudaktivitet', 'sidoaktivitet', or 'via koncernens sajt' when only\nthe group's site gives it); `activity_scope` 'main' keeps the companies\nwhose main activity it is. `keywords` searches the company profiles —\nkeywords, services, products, summary and customer industries — for a\nspecific group ('hjullastare', 'maskinservice, anläggningsmaskiner',\n'nätläkare OR digital vård, viktminskning'): groups joined by commas must\nall be held, alternatives are joined by OR, Swedish inflections and\ncompounds match. Only a profile that holds the words is a hit; each row\nsays what gave it (`keyword_match`: the word, the field, the profile's\ntext and whose the evidence is — 'bolaget självt', or a shared site,\nthe group's or the chain's site). Profiles like the word hits that do\nnot hold the words come apart as `suggestions`, never counted in\n`total_hits`. `customer_industry` searches the customer industries the\nprofile gives the same way ('mark, anläggning'). Combine them with\n`activity`, `role`, `customer`, place and size for a market mapping:\nevery ordinary hit has the company's own evidence for each of these\nfilters (`hit_evidence`: 'bolaget självt'); a hit whose evidence for\none of them is a shared or a group's site says so and comes last. `role`\n(tillverkare, grossist eller distributör, återförsäljare eller butik,\ninstallatör eller entreprenör, konsult eller tjänsteföretag,\nmjukvaruföretag, förvaltare eller operatör, holdingbolag), `customer`\n(företag, privatpersoner, offentlig sektor) and `geography` (lokalt,\nregionalt, nationellt, internationellt) filter on the same website\nreading, each with a quote from the page; the answer says how many in\nthe selection have no profile or a site that does not say (\"okänt\").\n`sort`:\nnet_sales_desc (default ranking), net_sales_asc, operating_result_desc/\n_asc, operating_margin_desc/_asc, net_sales_growth_desc, employees_desc/\n_asc or name. Each row carries the operating margin and the year's\nnet-sales growth, computed from the report's own figures. `liknar` (an\norg.nr) keeps the companies whose profile is at least 0.65 similar to\nthat company's, most similar first, with the value on each row.\n\nEach row shows the key columns; `sources` names every field's source,\nmethod and reliability once and `source_refs` on a row what is the row's\nown (the report's file, the night SCB's register was read). `total_hits`,\n`next_offset` and `coverage` (how many in the selection have no annual\nreport and could not be judged) come with every answer; a web assessment\nwith an unverified domain or a low confidence is never in the list.\nThe Excel/CSV download holds every hit with every field. Legal persons\nonly: sole traders and estates are never in it. A company with\n`reklamsparr` true may not be used for marketing. Not for one named\ncompany (get_company) or its financial statements\n(get_swedish_annual_reports).\n\nDo not use for one named company's profile or status (get_company), its financial statements (get_swedish_annual_reports), a name lookup (search_companies), the number of companies as a statistic over time (search_scb_tables) or a company's workplaces.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "sni": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sni",
+            "description": "SNI 2025 code, prefix match: '43.21' (electrical installation), '69.20' (accounting firms), '71.122,33.200,28.990' (industrial automation, several codes), '41-43' (a range of divisions). Give this, a place, employee bounds or `text`.",
+            "examples": [
+              "43.21",
+              "69.20"
+            ]
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Municipality",
+            "description": "Swedish municipality (kommun) by name ('Göteborg') or 4-digit code ('1480'); the company's seat.",
+            "examples": [
+              "Göteborg"
+            ]
+          },
+          "county": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "County",
+            "description": "Swedish county (län) by name ('Västra Götaland') or 2-digit code ('14'); the company's seat.",
+            "examples": [
+              "Västra Götaland",
+              "14"
+            ]
+          },
+          "min_employees": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Employees",
+            "description": "Smallest number of employees, e.g. 20; matched on SCB's size classes (1–4, 5–9, 10–19, 20–49, 50–99 …)."
+          },
+          "max_employees": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Employees",
+            "description": "Largest number of employees, e.g. 49; SCB's size classes as for min_employees."
+          },
+          "min_turnover_msek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Turnover Msek",
+            "description": "Smallest net sales (nettoomsättning) in MSEK in the financial year judged, e.g. 20 for '20–100 MSEK'.",
+            "examples": [
+              20
+            ]
+          },
+          "max_turnover_msek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Turnover Msek",
+            "description": "Largest net sales in MSEK in the financial year judged, e.g. 100.",
+            "examples": [
+              100
+            ]
+          },
+          "operating_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operating Result",
+            "description": "'positive' (rörelseresultat > 0) or 'negative' in the financial year judged.",
+            "examples": [
+              "positive"
+            ]
+          },
+          "min_operating_result_msek": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Operating Result Msek",
+            "description": "Smallest operating result (rörelseresultat) in MSEK, e.g. 2."
+          },
+          "min_operating_margin_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Operating Margin Pct",
+            "description": "Smallest operating margin in percent (operating result / net sales in the financial year judged), e.g. 5."
+          },
+          "max_operating_margin_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Operating Margin Pct",
+            "description": "Largest operating margin in percent, e.g. 15."
+          },
+          "fiscal_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fiscal Year",
+            "description": "The financial year judged (the year its period ends, e.g. 2025); empty = each company's latest filed year."
+          },
+          "growth_from_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Growth From Year",
+            "description": "First year of a net-sales growth comparison, e.g. 2024 (with growth_to_year)."
+          },
+          "growth_to_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Growth To Year",
+            "description": "Last year of the growth comparison, e.g. 2025."
+          },
+          "min_growth_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Growth Pct",
+            "description": "Smallest net-sales growth in percent between growth_from_year and growth_to_year, e.g. 10."
+          },
+          "max_growth_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Growth Pct",
+            "description": "Largest net-sales growth in percent."
+          },
+          "parent_company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Company",
+            "description": "'exclude' = no parent company (moderföretag) tagged in the annual report ('inte i en koncern'); 'only' = one is tagged; 'any' (default).",
+            "examples": [
+              "exclude",
+              "any"
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text",
+            "description": "Words the verksamhetsbeskrivning (Bolagsverket) or the name must contain, e.g. 'laddstolpar'; several joined by OR ('robot OR PLC')."
+          },
+          "web_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Web Class",
+            "description": "For a pilot industry (sni 43.21, 69.20 or 71.122,33.200,28.990): the level the assessment of the company's own website puts it at, 'kärna', 'delvis' or 'kärna,delvis'. Only assessments with a verified domain and a confidence of at least 0.6 count; the others are listed apart as candidates.",
+            "examples": [
+              "kärna",
+              "kärna,delvis"
+            ]
+          },
+          "web_subclass": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Web Subclass",
+            "description": "For a pilot industry: a subclass of the segment's fixed list from the same assessment, e.g. 'industri', 'energi', 'PLC/styrsystem', 'lön'."
+          },
+          "web_service": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Web Service",
+            "description": "For a pilot industry: a service the company offers according to the same assessment, from the segment's fixed list, e.g. 'Solceller', 'Laddstolpar', 'Elbesiktning', 'Löneadministration'; several = any of them."
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sort",
+            "description": "Order of the list: 'net_sales_desc' (default ranking), 'net_sales_asc', 'operating_result_desc', 'operating_result_asc', 'operating_margin_desc', 'operating_margin_asc', 'net_sales_growth_desc', 'employees_desc', 'employees_asc' or 'name'. A company without the figure comes last.",
+            "examples": [
+              "net_sales_desc",
+              "operating_result_desc",
+              "name"
+            ]
+          },
+          "liknar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Liknar",
+            "description": "Organisationsnummer of a company ('556036-0793'): only companies whose business, as their company profiles describe it, is at least 0.65 similar to that company's, the most similar first (unless `sort` is given); each row carries its similarity and source. Combines with the other filters; only companies with a company profile.",
+            "examples": [
+              "556036-0793"
+            ]
+          },
+          "activity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activity",
+            "description": "What the company does according to its own website, from Sancera's fixed activity vocabulary (version 1.1), e.g. 'Elinstallation', 'Elmateriel och elgrossist', 'Redovisning och bokföring', 'Fritidsbåtar och marin'; a synonym such as 'elektriker' or 'redovisningsbyrå' works; several joined by commas = any of them. The hits are possible hits: the answer says how many companies pass the other filters and how many of them have a profile that could be judged. Each row says whether it is the company's main or a secondary activity (`activity_match`)."
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Role",
+            "description": "The company's role according to its own website, with a quote from the page: 'tillverkare', 'grossist eller distributör', 'återförsäljare eller butik', 'installatör eller entreprenör', 'konsult eller tjänsteföretag', 'mjukvaruföretag', 'förvaltare eller operatör' or 'holdingbolag'; several joined by commas = any of them. The answer says how many in the selection have no profile or a site that does not say ('okänt')."
+          },
+          "customer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer",
+            "description": "Who the company sells to according to its own website, with a quote from the page: 'företag', 'privatpersoner' or 'offentlig sektor'; several joined by commas = any of them. The answer says how many in the selection have no profile or a site that does not say ('okänt')."
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Geography",
+            "description": "Where the company works according to its own website, with a quote from the page: 'lokalt', 'regionalt', 'nationellt' or 'internationellt'; several joined by commas = any of them. The answer says how many in the selection have no profile or a site that does not say ('okänt')."
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Rows per answer, 1–100 (default 25). The Excel/CSV download holds every hit, not only this page."
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer",
+            "description": "Rows to skip for paging (default 0): the answer's `next_offset` is the next page's offset, e.g. 25 for hits 26–50.",
+            "examples": [
+              0,
+              25
+            ]
+          },
+          "activity_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activity Scope",
+            "description": "With `activity`: 'main' keeps only the companies whose main activity (the first of the profile) is one of the activities; 'all' (default) also those with it as a secondary activity, listed after the main ones."
+          },
+          "keywords": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Keywords",
+            "description": "Words to find in the company profiles (keywords, services, products, summary, customer industries, customer groups, brands, technologies, certifications, markets), for a specific group: 'hjullastare', 'maskinservice, anläggningsmaskiner', 'nätläkare OR digital vård, viktminskning'. Groups joined by commas must all be held; alternatives are joined by OR; Swedish inflections and compounds match ('hjullastare' finds 'hjullastarservice'). Only a profile that holds the words is a hit; each row says which words and fields gave it and whether the evidence is the company's own or a shared or group site's (`keyword_match`). A hit says the profile names the word, in the field it says ('varumärke', 'certifiering', 'kundgrupp', 'marknad', 'teknik', 'tjänst', 'produkt', 'kundbransch'): 'Volvo' finds profiles that name the brand; for companies that sell it add `role`, whose evidence each hit then shows. A group may ask one field with its name and a colon, 'certifiering:ISO 14001', 'varumärke:Volvo', 'kundgrupp:kommuner', 'marknad:Norge': then only that field holds it, and `evidence` says whether it is the company's own. Profiles like the word hits come apart as `suggestions` and are not counted in `total_hits`. What the companies do with a product: a group 'tillverkar:aluminiumbåtar' (also 'säljer:', 'hyr ut:', 'reparerar:', 'installerar:') keeps only the profiles that show the company doing it with the product, in the summary, subsector, products, services or role ('båtar i aluminium' and 'aluminiumbåt' match too); a dealer that only names the product is no maker, and a profile that has the doing but not shown for the product comes apart as `indirect_hits`, not counted. Only companies with a company profile; combines with the other filters."
+          },
+          "customer_industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Industry",
+            "description": "Words to find in the customer industries the company profile gives (whom the company sells to), e.g. 'mark, anläggning' or 'bygg OR anläggning': groups joined by commas must all be held, alternatives are joined by OR, Swedish inflections and compounds match. Each row says what gave the hit (`customer_industry_match`). Only companies whose profile names a customer industry."
+          }
+        },
+        "title": "screen_companiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "screen_entity",
+      "description": "Sanctions list name search: matches a person or organisation name against the US OFAC Specially Designated Nationals (SDN) list, the OFAC Consolidated (non-SDN) list, the UN Security Council Consolidated List and the EU Consolidated Financial Sanctions List (FSF).\n\nThis is name matching only: whole words, substrings and similar spellings of the name and its listed aliases, each possible match scored and marked strong or weak. It does not verify anyone's identity and is not a KYC or AML check. Other lists (national lists, export-control lists, EU sectoral measures, the UK list) are not searched. Each possible match gives the list it is on and what that list publishes for it (programmes, entity type, countries; for EU entries the legal act and birth dates where given). `lists_checked` in the answer names the lists searched in that call and `partial_failures` any list that could not be loaded.\n\nA match is a possible hit to verify against the official list; no match does not show that a name is not sanctioned. Not legal advice.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Person or organisation name to screen, e.g. 'Sberbank', 'Rosneft', a personal name. Fuzzy match, no need for exact spelling."
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of matches to return, best score first."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "screen_entityArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_companies",
+      "description": "Swedish company search / företagssök / organisationsnummer (org.nr) lookup by NAME — resolves a Swedish company name to candidate org.nr; official registry data, source of record.\n\nCall this before get_company when you have a svenskt företag / company name but not its\norganisationsnummer (org.nr), when a name is ambiguous, or to disambiguate\nbefore pulling a full profile. Returns {org_nr, name, status, location}. Source\nof record for Swedish company lookup. Follow up with get_company using\nthe chosen org_nr. Do NOT use for tickers or non-Swedish entities (use\nsearch_nordic_companies for NO/DK/FI), nor to find companies by what they\ndo (\"tillverkare av aluminiumbåtar\", \"bolag som hyr ut teleskoplastare\"):\nthat is find_data with the user's question, or screen_companies `keywords`.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Swedish company name or part of it, e.g. 'Volvo', 'Spotify AB'. Not tickers, not foreign companies."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "search_companiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_eurostat_datasets",
+      "description": "Eurostat dataset search (EU official statistics / EU-statistik): compare countries — EU, euro area, Norway, Iceland, Switzerland — on GDP, HICP inflation, unemployment, house prices, tourism, emissions, R&D and the ENTIRE ~5,000-dataset catalogue by free text; returns dataset codes.\n\nThen call get_eurostat_dimensions(dataset) and\nquery_eurostat_dataset(...). Source: Eurostat.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Free text in English, e.g. 'tourism nights', 'greenhouse gas emissions', 'R&D expenditure', 'house price index'.",
+            "examples": [
+              "tourism nights",
+              "greenhouse gas emissions"
+            ]
+          },
+          "limit": {
+            "default": 12,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows to return."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_eurostat_datasetsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_kolada_kpis",
+      "description": "Swedish municipal / regional key figures (kommun / region / nyckeltal): unemployment, tax rate, schools, elderly care, costs per inhabitant for ONE municipality — Kolada, ~6,000 KPIs; search by free text.\n\nKolada covers ~6,000 indicators PER KOMMUN/REGION — a level below SCB's\nnational tables. Use when the question is about a specific municipality\nor region rather than Sweden as a whole (e.g. \"unemployment in Nyköping\"\nvs \"unemployment in Sweden\", the latter is get_macro_series /\nquery_scb_table). Try 'arbetslöshet', 'skatt', 'elever per lärare'.\nReturns kpi_ids for get_kolada_data. With `municipality` (name or 4-digit\ncode, e.g. \"Umeå\" / \"2480\") the best-matching KPI's figure for that\nmunicipality comes back in the same call (`kpi_title`, `latest`, `history`).\n\nDo not use for Sweden-wide figures (get_macro_series / query_scb_table) or for population totals (get_swedish_population).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Free text in Swedish, e.g. 'arbetslöshet', 'skattesats', 'elever per lärare', 'kostnad äldreomsorg'.",
+            "examples": [
+              "arbetslöshet",
+              "skattesats"
+            ]
+          },
+          "limit": {
+            "default": 15,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows to return."
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Municipality",
+            "description": "Optional municipality name or 4-digit code ('Umeå', '2480'): also return the best-matching KPI's figure there. Empty = KPI list only."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_kolada_kpisArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_legislation",
+      "description": "Swedish law / lagar / lagtext / förarbeten / SFS / propositioner / SOU: statutes and preparatory works for a legal question — Riksdagen open data, source of record for Swedish legislation.\n\nUse to find the governing law (gällande rätt) for a due-diligence question:\nstatutes (SFS, `doc_type=\"sfs\"` default), government bills (propositioner,\n\"prop\"), committee reports (betänkanden, \"bet\"), official reports (SOU, \"sou\"),\nministry memoranda (Ds, \"ds\"). Returns designation, date, issuing body, a\nsnippet and a direct link to the full text. Source of record for Swedish\nlegislation. Source documents to cite — not legal advice. Source: Riksdagen\nopen data.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Free text in Swedish, e.g. 'aktiebolagslag', 'dataskydd', 'hyreslagen'.",
+            "examples": [
+              "aktiebolagslag"
+            ]
+          },
+          "doc_type": {
+            "default": "sfs",
+            "title": "Doc Type",
+            "type": "string",
+            "description": "'sfs' (statutes, default), 'prop' (government bills), 'bet' (committee reports), 'mot' (member motions), 'sou' (official reports), 'ds' (ministry memoranda), 'dir' (committee terms of reference), 'skr' (government communications).",
+            "examples": [
+              "sfs",
+              "prop"
+            ]
+          },
+          "year": {
+            "default": 0,
+            "title": "Year",
+            "type": "integer",
+            "description": "Optional calendar year of the document date, e.g. 2025. 0 (default) = any year."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_legislationArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_nordic_companies",
+      "description": "Norwegian / Danish / Finnish company search (norska, danska, finska bolag): resolve a name to registry candidates + org.nr — Brønnøysund, CVR, PRH; national business registers, source of record.\n\nUse for Norwegian/Danish/Finnish (nordiska) targets: pass a name and\n`country` — 'NO' (Norway/Brønnøysund), 'DK' (Denmark/CVR), or 'FI'\n(Finland/PRH). Returns candidate organisation numbers + basics. Source of record for Nordic company lookup. For Sweden, see the Swedish register search (search_companies).\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Company name or part of it, e.g. 'Equinor', 'Novo Nordisk', 'Nokia'."
+          },
+          "country": {
+            "default": "NO",
+            "title": "Country",
+            "type": "string",
+            "description": "'NO' (Brønnøysund, default), 'DK' (CVR) or 'FI' (PRH)."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "search_nordic_companiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_scb_tables",
+      "description": "Swedish official statistics search (SCB / Statistics Sweden / Statistiska centralbyrån): population/befolkning/folkmängd, GDP/BNP, CPI/KPI, unemployment/arbetslöshet, housing/bostäder, house prices/bostadspriser (fastighetsprisindex), energy, environment, education, crime — find the right table among ~5,000 by free text in Swedish OR English; the source of record for official Swedish statistics.\n\nUse to FIND the right table for any Swedish-statistics question the curated\ntools don't cover: housing (bostäder — färdigställda/påbörjade lägenheter,\nbostadsbestånd, bostadspriser), population (befolkning), GDP (BNP), inflation\n(KPI), labour/unemployment (arbetslöshet), industry, energy, environment, and\nthousands more. Searches all ~5,000+ SCB tables by free text in Swedish OR\nEnglish and returns table ids, labels, variables and time coverage. Source\nof record for Swedish statistics. Then get_scb_table_metadata(table_id)\n→ query_scb_table(...). Source: SCB PxWeb v2.\n\nPitfalls: the search matches table labels in ONE language at a time and\nANDs every word (the tool retries in the other language and word by word),\nso pass one or two topic words (\"folkmängd\", \"completed dwellings\"), not a\nsentence. A not_found carries `suggestions.known_tables` — use them.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string",
+            "description": "Free text in Swedish or English, e.g. 'färdigställda lägenheter', 'befolkning kommun', 'consumer price index', 'elproduktion'.",
+            "examples": [
+              "färdigställda lägenheter",
+              "befolkning kommun"
+            ]
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows to return."
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer",
+            "description": "Result page number, starting at 1, for paging through many matches."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_scb_tablesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_tenders",
+      "description": "Public procurement / upphandling / offentlig upphandling / tenders / contract awards in the EU/EEA, the UK and the US: notices by CPV code, buyer country, date or free text — TED (EU/EEA), Contracts Finder + Find a Tender (buyer_country='GB'), BOAMP / Hilma / Doffin (buyer_country 'FR' / 'FI' / 'NO', incl. below-threshold notices) and SAM.gov ('US'), each the source of record.\n\nUse for market sizing (who is buying what, and how much, in a sector or\ncountry), competitor intelligence (which suppliers win a given buyer's\ncontracts), or sourcing live tender opportunities. `cpv` filters by Common\nProcurement Vocabulary code(s), comma-separated; a trailing '*' matches a\nwhole branch (e.g. \"72*\" = all IT services). `buyer_country` takes ISO2 or\nISO3 country code(s) (comma-separated) — ISO2 like \"SE\"/\"NO\"/\"DE\" is\ntranslated to TED's own ISO3 \"SWE\"/\"NOR\"/\"DEU\". `published_after` /\n`published_before` are \"YYYYMMDD\". `query` takes plain words, searched in\nthe notices' full text (every word required, \"quoted\" = one phrase), or a\nraw TED expert-query clause (ANDed with the structured filters above) for\nanything they don't cover. At least one of cpv/buyer_country/query/a date bound is required.\nKeyless, no auth, covers EU/EEA notices since ~1998. `buyer_country`='GB'\nreads the UK's own OCDS feeds (Contracts Finder and Find a Tender) for the\nperiod given (default: the last 30 days), filtered by `cpv` and `query`;\n'US' reads SAM.gov contract opportunities (`cpv` then takes a NAICS code).\n'FR', 'FI' and 'NO' read the national portals (BOAMP, Hilma, Doffin) with\n`query` as plain keywords; a TED expert-query clause still goes to TED, and\na portal whose connection is not available falls back to TED with a note.\n`title_only` searches the `query` words in notice titles only (TED);\n`notice_kind` 'awarded' lists contract-award notices, 'open' calls for\ntender whose deadline has not passed (TED). `region` (a Swedish county,\n'Västerbotten', or a NUTS code) keeps the notices whose place of\nperformance is there (TED); the answer says `geography_applied: false`\nwhen the region could not be applied.\n\nCITATION: data responses carry `source_url`, the licence and a ready-made `footer` line (source link, Excel/CSV links) to paste as the answer's last line.",
+      "inputSchema": {
+        "properties": {
+          "cpv": {
+            "default": "",
+            "title": "Cpv",
+            "type": "string",
+            "description": "Common Procurement Vocabulary code(s), comma-separated; trailing '*' matches a branch, e.g. '72*' (IT services), '45000000' (construction).",
+            "examples": [
+              "72*"
+            ]
+          },
+          "buyer_country": {
+            "default": "",
+            "title": "Buyer Country",
+            "type": "string",
+            "description": "Buyer country ISO2 or ISO3 code(s), comma-separated, e.g. 'SE', 'SE,NO', 'DEU'. 'GB' reads the UK's Contracts Finder and Find a Tender, 'FR' BOAMP, 'FI' Hilma, 'NO' Doffin (national portals incl. below-threshold notices), 'US' SAM.gov; anything else TED.",
+            "examples": [
+              "SE"
+            ]
+          },
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string",
+            "description": "Optional words searched in the notices' full text (every word must occur; a part in double quotes is one phrase), e.g. 'städtjänster' or 'IT consulting'; or a raw TED expert-query clause such as 'notice-title ~ (\"molnlösning\")'. ANDed with the other filters."
+          },
+          "published_after": {
+            "default": "",
+            "title": "Published After",
+            "type": "string",
+            "description": "Earliest publication date as YYYYMMDD, e.g. '20260101'.",
+            "examples": [
+              "20260101"
+            ]
+          },
+          "published_before": {
+            "default": "",
+            "title": "Published Before",
+            "type": "string",
+            "description": "Latest publication date as YYYYMMDD, e.g. '20260930'."
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer",
+            "description": "Maximum number of rows to return."
+          },
+          "title_only": {
+            "default": false,
+            "title": "Title Only",
+            "type": "boolean",
+            "description": "True = the `query` words must occur in the notice title (every word), not anywhere in the notice. TED only."
+          },
+          "notice_kind": {
+            "default": "",
+            "title": "Notice Kind",
+            "type": "string",
+            "description": "'awarded' = contract-award notices (who won), 'open' = calls for tender whose deadline has not passed; empty = every notice. TED only."
+          },
+          "region": {
+            "default": "",
+            "title": "Region",
+            "type": "string",
+            "description": "A Swedish county ('Västerbotten', 'Skåne län') or a NUTS code ('SE331'): keeps the notices whose place of performance is there (TED). The answer says `geography_applied: false` when the region could not be applied."
+          }
+        },
+        "title": "search_tendersArguments",
+        "type": "object"
+      }
+    }
+  ]
+}
