@@ -10,7 +10,7 @@ Ask Claude, ChatGPT or Cursor for official statistics from Sweden, the Nordics a
 
 Then ask a follow-up.
 
-> Add Denmark and Norway. Show the last five complete calendar years and export the underlying data to Excel.
+> Add Denmark and Norway. Show each year from 2021 to 2025 and export the underlying data to Excel.
 
 Using the same measure across countries makes the comparison easier to check. The source links and the Excel or CSV export let you inspect the figures and reuse them in your own analysis.
 
