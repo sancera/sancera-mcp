@@ -2,7 +2,7 @@
 
 [![Sancera MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/ai.sancera/sancera/badges/score.svg)](https://glama.ai/mcp/connectors/ai.sancera/sancera)
 
-Ask Claude, ChatGPT or Cursor for official statistics from Sweden, the Nordics and the EU. Sancera connects your assistant to 100+ official sources such as Statistics Sweden (SCB), Sveriges Riksbank, Eurostat and the European Central Bank. It fetches the figures from the original source when you ask, and can calculate with them: a change over time, a ranking, a comparison between countries. Data answers come with a link to the source, and figures can be exported to Excel or CSV.
+Ask Claude, ChatGPT or Cursor for official statistics from Sweden, the Nordics and the EU. Sancera connects your assistant to 200+ official sources such as Statistics Sweden (SCB), Sveriges Riksbank, Eurostat and the European Central Bank. It fetches the figures from the original source when you ask, and can calculate with them: a change over time, a ranking, a comparison between countries. Data answers come with a link to the source, and figures can be exported to Excel or CSV.
 
 [Get started](https://sancera.ai/en/docs) · [All sources](https://sancera.ai/en/sources) · [See examples](https://sancera.ai/en/examples)
 
@@ -36,7 +36,7 @@ The [setup guide](https://sancera.ai/en/docs) has the steps for each assistant. 
 
 ## SCB MCP server for ChatGPT, Claude and Cursor
 
-Looking for an SCB MCP server? Sancera gives your assistant Statistics Sweden's tables, together with the Riksbank, Eurostat, the ECB and 100+ other official sources, through one connection. A few of the most used are listed here. Each page lists what you can ask and shows example answers.
+Looking for an SCB MCP server? Sancera gives your assistant Statistics Sweden's tables, together with the Riksbank, Eurostat, the ECB and 200+ other official sources, through one connection. A few of the most used are listed here. Each page lists what you can ask and shows example answers.
 
 | Source | What it covers |
 |---|---|
@@ -63,7 +63,7 @@ Questions: [hello@sancera.ai](mailto:hello@sancera.ai)
 
 ## På svenska
 
-[Sancera](https://sancera.ai/sv) ger din AI-assistent tillgång till officiell statistik från 100+ källor. Siffrorna hämtas från originalkällan, med källhänvisning och export till Excel eller CSV.
+[Sancera](https://sancera.ai/sv) ger din AI-assistent tillgång till officiell statistik från +200 källor. Siffrorna hämtas från originalkällan, med källhänvisning och export till Excel eller CSV.
 
 > Jämför styrräntan hos Riksbanken och Norges Bank sedan januari 2024. Visa varje ändring sida vid sida, exportera till Excel och länka till båda källorna.
 
